@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maptest</title>
+    <style> #map {height: 750px; width: 100%;} .leaflet-popup-content {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    color: #333333;}
+    #searchInput {
+    position: absolute;
+    z-index: 1000;
+    top: 20px;
+    left: 60px;}</style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Leaflet Search CSS 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+
+Leaflet Search JavaScript
+    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
+ decide whether to add or not -->
+    
+</head>
+<body>
+
+    <div> <input type = "text" id="searchInput" placeholder="Search your spots..." /></div>
+
+    
+</div>
+
+    <div id="map"> </div>
+    <script>
+
+    var map = L.map('map').setView([11.5625,104.9160],13);
+
+    const maplayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var WifiIcon = L.icon({
+    iconUrl: 'wifiIconNew.png',
+    iconSize: [30, 42],
+    iconAnchor: [15, 42],
+    popupAnchor: [0, -42]
+    });
+    
+    var brown_ttp = L.marker([11.538448646700328, 104.91526609816562], { icon: WifiIcon }).bindPopup("<b>Brown TTP</b><br>Wifi: BROWN<br>Password: 16816888");
+
+    var brown_rule = L.marker([11.534540127439746, 104.9229499519675], { icon: WifiIcon }).bindPopup("<b>Brown Rule</b><br>Wifi: BROWN<br>Password: 16816888");
+
+    var brown_maline = L.marker([11.538823499429816, 104.92806658958], { icon: WifiIcon }).bindPopup("<b>Brown Maline</b><br>Wifi: BROWN<br>Password: 16816888");
+
+    var brown_megamall = L.marker([11.523185051650053, 104.92374507156057], { icon: WifiIcon }).bindPopup("<b>Brown Mega Mall</b><br>Wifi: BROWN<br>Password: 16816888");
+
+    var tube_ttp = L.marker([11.541479629018774, 104.9141578658131], { icon: WifiIcon }).bindPopup("<b>Tube Coffee TTP</b><br>Wifi: BROWN<br>Password: 16816888"); //NEED INFO
+
+    var tube_271 = L.marker([11.527876165664452, 104.91646398827186], { icon: WifiIcon }).bindPopup("<b>Tube Coffee 271</b><br> Wifi: TUBE Payment<br>Password: Tube@168!");
+
+    var tube_371 = L.marker([11.520126446130371, 104.90973902241663], { icon: WifiIcon }).bindPopup("<b>Tube Coffee 371</b><br> Wifi: TUBE Payment<br>Password: Tube@168!");
+
+    var tube_meanchey = L.marker([11.510588127863711, 104.92648206720577], { icon: WifiIcon }).bindPopup("<b>Tube Coffee Mean Chey</b><br> Wifi: TUBE COFFEE Payment<br>Password: TubecoffeeMCA");
+
+    var tube_maline = L.marker([11.538723726130542, 104.92753730348076], { icon: WifiIcon }).bindPopup("<b>Tube Coffee Maline</b><br> Wifi: TUBE COFFEE Payment<br>Password: Tubecoffee@mlo");
+
+    var KOI271 = L.marker([11.527926769895906, 104.91643493326367], { icon: WifiIcon }).bindPopup("<b>KOI 271</b><br>Wifi: KOI<br>Password: N/A"); 
+
+    var genki_aeon = L.marker([11.548425437433325, 104.93209122959986], { icon: WifiIcon }).bindPopup("<b>Genki AEON 1</b><br>Wifi: GENKI SUSHI<br>Password: ilovesushi");
+
+    var cafe_group_brown = L.layerGroup([brown_ttp, brown_maline, brown_rule, brown_megamall]).addTo(map);
+
+    var cafe_group_tube = L.layerGroup([tube_271, tube_371, tube_maline, tube_meanchey, tube_ttp]).addTo(map);
+
+    var cafe_group_misc = L.layerGroup([KOI271]).addTo(map);
+
+    var rest_group = L.layerGroup([genki_aeon]).addTo(map);
+
+    var list_search = [
+        { name: "Brown TTP", marker: brown_ttp, coords: [11.538448646700328, 104.91526609816562] },
+        { name: "Brown Rule", marker: brown_rule, coords: [11.534540127439746, 104.9229499519675] },
+        { name: "Brown Maline", marker: brown_maline, coords: [11.538823499429816, 104.92806658958] },
+        { name: "Brown Mega Mall", marker: brown_megamall, coords: [11.523185051650053, 104.92374507156057] },
+        { name: "Tube Coffee TTP", marker: tube_ttp, coords: [11.541479629018774, 104.9141578658131] },
+        { name: "Tube Coffee 271", marker: tube_271, coords: [11.527876165664452, 104.91646398827186] },
+        { name: "Tube Coffee 371", marker: tube_371, coords: [11.520126446130371, 104.90973902241663] },
+        { name: "Tube Coffee Mean Chey", marker: tube_meanchey, coords: [11.510588127863711, 104.92648206720577] },
+        { name: "Tube Coffee Maline", marker: tube_maline, coords: [11.538723726130542, 104.92753730348076] },
+        { name: "KOI 271", marker: KOI271, coords: [11.527926769895906, 104.91643493326367] },
+        { name: "Genki AEON", marker: genki_aeon, coords: [11.548425437433325, 104.93209122959986] }
+    ]
+    var searchInput = document.getElementById('searchInput');
+
+    searchInput.addEventListener('input', function(event) {
+    var typedText = event.target.value;
+    console.log(typedText); // Prints it to your browser's console so you can see it working
+
+    for (i in list_search) {
+        if (list_search[i].name.toLowerCase() === typedText.toLowerCase()) {
+            map.setView(list_search[i].coords, 18);
+            list_search[i].marker.openPopup();
+            break;
+        }
+    }
+});
+    </script>
+</body>
+</html>
