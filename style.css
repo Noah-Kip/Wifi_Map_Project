@@ -1,0 +1,63 @@
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-wrap: nowrap;
+    align-content: center;
+    background: #F8FAFC; /* CHOOSE DIFF BACKGROUND */
+}
+
+.btn {
+    font-size: 0.9rem;
+    font-family: DM sans;
+    padding: 5px 5px;
+    background-color: #2563EB;
+    color:#F8FAFC;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: clamp(20px,2vw,40px);
+}
+.btn:hover {
+  background-color: #1D4ED8; /* Customize hover colour if neccessary */
+  color: #FFFFFF;
+}
+
+.text-search{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: baseline;
+    gap: 20px;
+}
+
+.header-logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#main-title{
+    font-size: 2.5rem;
+    font-weight: 800;
+    color:#333;
+    font-family: DM sans;
+}
+
+.stacked-text{
+    display: flex;
+    flex-direction: column;
+
+}
+
+.subtitle-top, .subtitle-bottom {
+    font-size: 0.9rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle-bottom{
+    color: #2563EB;
+}

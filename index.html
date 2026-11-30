@@ -3,78 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maptest</title>
-    <style> #map {height: 750px; width: 100%;} .leaflet-popup-content {
+    <title>Phnom Penh WiFi Map</title>
+    <style> #map {height: 750px; width: 100%;}.leaflet-popup-content {
     font-family: 'Arial', sans-serif;
     font-size: 16px;
-    color: #333333;}
-    #searchInput {
-    position: absolute;
-    z-index: 1000;
-    top: 20px;
-    left: 60px;}</style>
+    color: #333333;
+    display: flex; 
+    justify-content: center;
+}
+    </style>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- Leaflet Search CSS 
-    <link rel="stylesheet" href="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.css" />
+    <!-- DM sans Font-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
 
-Leaflet Search JavaScript
-    <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
- decide whether to add or not -->
-    
 </head>
 <body>
+    <div class="header-logo">
+    <h1 id = "main-title"> Phnom Penh</h1>
+    <div class="stacked-text">
+        <span class="subtitle-top">Wifi Map</span>
+        <span class="subtitle-bottom">Project</span>
+    </div>
+    <a href="info.html"><button class="btn">More Info About This Site</button></a>
+    </div>
 
-    <div> <input type = "text" id="searchInput" placeholder="Search your spots..." /></div>
+    <div class="text-search">
+    <p id = "welcomeMessage"> Welcome to Phnom Penh WiFi Map! Look around for available WiFi spots, or search for a specific location. <br> If you have the time, please respond to the feedback form below, we're always trying to improve!</p>
+    </div>
+<!-- THIS IS MAP CONTAINER-->
+    <div id="map-container" style="position: relative; width: 90vw; height: 100%; border: #333;">
+    <div id="map"></div> <!-- div for var map -->
+    <div id = "fb_button" style="position: absolute; bottom: 20px; right: 20px; z-index: 1000;"> <a href = "https://docs.google.com/forms/d/e/1FAIpQLSeRo65GWcUMcfr17Br56HbpP4Bv0phzTiE6p3t--eC4PWgC6A/viewform?usp=publish-editor"><button>Click Here For Feedback</button></a></div>
+    <div> <input type = "text" id="searchInput" placeholder="Search your spots..." style="position:absolute; top: 15px; left: 50px; z-index: 1000;"/></div> <!-- search bar -->
+    </div>
 
-    
-</div>
-
-    <div id="map"> </div>
     <script>
-
     var map = L.map('map').setView([11.5625,104.9160],13);
 
     const maplayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
     }).addTo(map);
-
+    
+    //custom icon
     var WifiIcon = L.icon({
-    iconUrl: 'wifiIconNew.png',
-    iconSize: [30, 42],
-    iconAnchor: [15, 42],
-    popupAnchor: [0, -42]
+    iconUrl: 'WiFi-icon.png',
+    iconSize: [25, 28],
+    iconAnchor: [17, 40],
+    popupAnchor: [0, -40],
     });
     
-    var brown_ttp = L.marker([11.538448646700328, 104.91526609816562], { icon: WifiIcon }).bindPopup("<b>Brown TTP</b><br>Wifi: BROWN<br>Password: 16816888");
-
-    var brown_rule = L.marker([11.534540127439746, 104.9229499519675], { icon: WifiIcon }).bindPopup("<b>Brown Rule</b><br>Wifi: BROWN<br>Password: 16816888");
-
-    var brown_maline = L.marker([11.538823499429816, 104.92806658958], { icon: WifiIcon }).bindPopup("<b>Brown Maline</b><br>Wifi: BROWN<br>Password: 16816888");
-
-    var brown_megamall = L.marker([11.523185051650053, 104.92374507156057], { icon: WifiIcon }).bindPopup("<b>Brown Mega Mall</b><br>Wifi: BROWN<br>Password: 16816888");
-
-    var tube_ttp = L.marker([11.541479629018774, 104.9141578658131], { icon: WifiIcon }).bindPopup("<b>Tube Coffee TTP</b><br>Wifi: BROWN<br>Password: 16816888"); //NEED INFO
-
-    var tube_271 = L.marker([11.527876165664452, 104.91646398827186], { icon: WifiIcon }).bindPopup("<b>Tube Coffee 271</b><br> Wifi: TUBE Payment<br>Password: Tube@168!");
-
-    var tube_371 = L.marker([11.520126446130371, 104.90973902241663], { icon: WifiIcon }).bindPopup("<b>Tube Coffee 371</b><br> Wifi: TUBE Payment<br>Password: Tube@168!");
-
-    var tube_meanchey = L.marker([11.510588127863711, 104.92648206720577], { icon: WifiIcon }).bindPopup("<b>Tube Coffee Mean Chey</b><br> Wifi: TUBE COFFEE Payment<br>Password: TubecoffeeMCA");
-
-    var tube_maline = L.marker([11.538723726130542, 104.92753730348076], { icon: WifiIcon }).bindPopup("<b>Tube Coffee Maline</b><br> Wifi: TUBE COFFEE Payment<br>Password: Tubecoffee@mlo");
-
-    var KOI271 = L.marker([11.527926769895906, 104.91643493326367], { icon: WifiIcon }).bindPopup("<b>KOI 271</b><br>Wifi: KOI<br>Password: N/A"); 
-
-    var genki_aeon = L.marker([11.548425437433325, 104.93209122959986], { icon: WifiIcon }).bindPopup("<b>Genki AEON 1</b><br>Wifi: GENKI SUSHI<br>Password: ilovesushi");
-
+    //locations
+    var brown_ttp = L.marker([11.538448646700328, 104.91526609816562], { icon: WifiIcon }).bindPopup("Brown TTP<br>Wifi: BROWN<br>Password: 16816888");
+    var brown_rule = L.marker([11.534540127439746, 104.9229499519675], { icon: WifiIcon }).bindPopup("Brown Rule<br>Wifi: BROWN<br>Password: 16816888");
+    var brown_maline = L.marker([11.538823499429816, 104.92806658958], { icon: WifiIcon }).bindPopup("Brown Maline<br>Wifi: BROWN<br>Password: 16816888");
+    var brown_megamall = L.marker([11.523185051650053, 104.92374507156057], { icon: WifiIcon }).bindPopup("Brown Mega Mall<br>Wifi: BROWN<br>Password: 16816888");
+    var tube_ttp = L.marker([11.541479629018774, 104.9141578658131], { icon: WifiIcon }).bindPopup("Tube Coffee TTP<br>Wifi: BROWN<br>Password: 16816888"); //NEED INFO
+    var tube_271 = L.marker([11.527876165664452, 104.91646398827186], { icon: WifiIcon }).bindPopup("Tube Coffee 271<br> Wifi: TUBE Payment<br>Password: Tube@168!");
+    var tube_371 = L.marker([11.520126446130371, 104.90973902241663], { icon: WifiIcon }).bindPopup("Tube Coffee 371<br> Wifi: TUBE Payment<br>Password: Tube@168!");
+    var tube_meanchey = L.marker([11.510588127863711, 104.92648206720577], { icon: WifiIcon }).bindPopup("Tube Coffee Mean Chey<br> Wifi: TUBE COFFEE Payment<br>Password: TubecoffeeMCA");
+    var tube_maline = L.marker([11.538723726130542, 104.92753730348076], { icon: WifiIcon }).bindPopup("Tube Coffee Maline<br> Wifi: TUBE COFFEE Payment<br>Password: Tubecoffee@mlo");
+    var KOI271 = L.marker([11.527926769895906, 104.91643493326367], { icon: WifiIcon }).bindPopup("KOI 271<br>Wifi: KOI<br>Password: N/A"); 
+    var genki_aeon = L.marker([11.548425437433325, 104.93209122959986], { icon: WifiIcon }).bindPopup("Genki AEON 1<br>Wifi: GENKI SUSHI<br>Password: ilovesushi");
     var cafe_group_brown = L.layerGroup([brown_ttp, brown_maline, brown_rule, brown_megamall]).addTo(map);
-
     var cafe_group_tube = L.layerGroup([tube_271, tube_371, tube_maline, tube_meanchey, tube_ttp]).addTo(map);
-
     var cafe_group_misc = L.layerGroup([KOI271]).addTo(map);
-
     var rest_group = L.layerGroup([genki_aeon]).addTo(map);
 
     var list_search = [
@@ -94,16 +91,17 @@ Leaflet Search JavaScript
 
     searchInput.addEventListener('input', function(event) {
     var typedText = event.target.value;
-    console.log(typedText); // Prints it to your browser's console so you can see it working
 
+    //search function
     for (i in list_search) {
         if (list_search[i].name.toLowerCase() === typedText.toLowerCase()) {
             map.setView(list_search[i].coords, 18);
             list_search[i].marker.openPopup();
             break;
         }
-    }
+    } 
 });
     </script>
+    
 </body>
 </html>

@@ -1,0 +1,122 @@
+body{
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: flex-start;
+    align-content: center;
+    background: #F8FAFC; /* CHOOSE DIFF BACKGROUND */
+}
+
+.btn {
+    font-size: 0.9rem;
+    font-family: DM sans;
+    padding: 5px 5px;
+    background-color: #2563EB;
+    color:#F8FAFC;
+    text-decoration: none;
+    border-radius: 5px;
+    margin: clamp(20px,2vw,40px);
+    cursor: pointer;
+}
+.btn:hover {
+  background-color: #1D4ED8; /* Customize hover colour if neccessary */
+  color: #FFFFFF;
+}
+
+.header-logo{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#main-title{
+    font-size: 2.5rem;
+    font-weight: 800;
+    color:#333;
+    font-family: DM sans;
+}
+
+.stacked-text{
+    display: flex;
+    flex-direction: column;
+
+}
+
+.subtitle-top, .subtitle-bottom {
+    font-size: 0.9rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.subtitle-bottom{
+    color: #2563EB;
+}
+
+#about{
+    font-family: DM sans;
+    margin: clamp(30px,2vw,40px);
+}
+
+#img-map{
+    max-width: 400px;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+}
+
+h3 {
+    margin-top: 0;
+    color: #2563EB;
+    font-size: 1.15rem;
+}
+
+.feature-card{
+    background-color: #FFFFFF;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #E2E8F0;
+}
+
+.feature-card p{
+    margin-bottom: 0;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.feature-card-stacked{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.features-grid-img {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+}
+
+#info-fb {
+    display: flex;
+    align-self: stretch; /* Overrides the body's flex-start to span full width */
+    justify-content: flex-start;
+    width: 100%;
+    text-decoration: none;
+}
+
+#info-fb button {
+    width: 100%;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: DM sans;
+    padding: 5px 5px;
+    background-color: #2563EB;
+    color:#F8FAFC;
+    border-radius: 5px;
+    margin: clamp(20px,2vw,40px);
+}
